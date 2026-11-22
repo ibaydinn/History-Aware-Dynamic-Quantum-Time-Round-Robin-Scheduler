@@ -144,7 +144,7 @@ class ProposedScheduler_2(SchedulerBase):
             executed_time = self.run_times.get(task_name, 0)
             waiting_time = max(0, self.current_time - ready_since_time - executed_time)
             # Adjust priority based on waiting time (aging)
-            priority = remaining_time / (1 + waiting_time * self.aging_factor)
+            priority = remaining_time / (1 +waiting_time * self.aging_factor)
         else:
             priority = remaining_time
         return priority

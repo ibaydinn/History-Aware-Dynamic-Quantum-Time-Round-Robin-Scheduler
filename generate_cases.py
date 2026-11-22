@@ -133,6 +133,19 @@ def random_task_count(settings: dict[str, Any], rng: random.Random) -> int:
     return positive_int(settings["task_count"], "task_count")
 
 
+def cycle_count_bounds(settings: dict[str, Any]) -> tuple[int, int]:
+    if "cycle_count_min" in settings or "cycle_count_max" in settings:
+        if "cycle_count_min" not in settings or "cycle_count_max" not in settings:
+            raise ValueError("provide both cycle_count_min and cycle_count_max")
+        lo = positive_int(settings["cycle_count_min"], "cycle_count_min")
+        hi = positive_int(settings["cycle_count_max"], "cycle_count_max")
+        if lo > hi:
+            raise ValueError("cycle_count_min must be <= cycle_count_max")
+        return lo, hi
+    count = positive_int(settings["cycle_count"], "cycle_count")
+    return count, count
+
+
 def round_positive_int(value: float) -> int:
     """Round half up to one positive time unit; never emit floats."""
     return max(1, math.floor(value + 0.5))
@@ -304,7 +317,9 @@ def validate_settings(s: dict[str, Any]) -> None:
         if legacy in s and s[legacy] not in (None, 0):
             raise ValueError(f"{legacy} must be 0 or omitted: all bursts are integer time units")
     positive_int(s["min_burst"], "min_burst")
-    positive_int(s["cycle_count"], "cycle_count")
+    lo, hi = cycle_count_bounds(s)
+    if s["simulation_duration"] is None and lo != hi and s.get("cycle_multipliers") is not None:
+        raise ValueError("variable cycle counts require load_phases instead of cycle_multipliers")
     if s["simulation_duration"] is not None:
         positive_int(s["simulation_duration"], "simulation_duration")
     positive_int(s["repeats"], "repeats")
@@ -320,7 +335,7 @@ def generate_test(settings: dict[str, Any], base_rng: random.Random,
                   arrival_rng: random.Random, actual_rng: random.Random) -> dict[str, Any]:
     validate_settings(settings)
     n = random_task_count(settings, base_rng)
-    cycle_count = settings["cycle_count"]
+    cycle_min, cycle_max = cycle_count_bounds(settings)
     choices = periods_available(settings)
     periods = [base_rng.choice(choices) for _ in range(n)]
 
@@ -336,7 +351,13 @@ def generate_test(settings: dict[str, Any], base_rng: random.Random,
     for i, (p, burst) in enumerate(zip(periods, bursts)):
         arrival = arrival_offset(p, settings, arrival_rng)
         cutoff = settings["simulation_duration"]
-        task_cycle_count = cycle_count if cutoff is None else max(0, (cutoff - 1 - arrival) // p + 1)
+        if cutoff is not None:
+            task_cycle_count = max(0, (cutoff - 1 - arrival) // p + 1)
+        else:
+            # Use the nominal workload stream so paired scenarios share counts,
+            # independently of arrival offsets and burst jitter.
+            task_cycle_count = (cycle_min if cycle_min == cycle_max
+                                else base_rng.randint(cycle_min, cycle_max))
         if task_cycle_count == 0:
             raise ValueError(f"task {task_name(i)} has no releases before simulation_duration; increase cutoff")
         task = {
@@ -401,6 +422,10 @@ def build(config: dict[str, Any], override_seed: int | None = None) -> tuple[dic
             raise ValueError(f"duplicate scenario id: {scenario_id}")
         used_ids.add(scenario_id)
         settings = {**DEFAULTS, **defaults, **{k: v for k, v in raw.items() if k != "id"}}
+        # An explicit per-scenario fixed count overrides an inherited range.
+        if "cycle_count" in raw and not {"cycle_count_min", "cycle_count_max"} & raw.keys():
+            settings.pop("cycle_count_min", None)
+            settings.pop("cycle_count_max", None)
         validate_settings(settings)
         workload_group = settings.get("workload_group")
         if workload_group is not None and (not isinstance(workload_group, str) or not workload_group):

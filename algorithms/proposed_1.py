@@ -5,10 +5,11 @@ from scheduler_simulator import TaskCycle
 def create_proposed_scheduler_1_from_config(config: dict) -> 'ProposedScheduler_1':
     default_time_quantum = config.get("default_time_quantum", 20)
     alpha = config.get("alpha", 0.5)
-    return ProposedScheduler_1(default_time_quantum=default_time_quantum, alpha=alpha)
+    use_mean = config.get("use_mean", True)
+    return ProposedScheduler_1(default_time_quantum=default_time_quantum, alpha=alpha, use_mean=use_mean)
 
 class ProposedScheduler_1(SchedulerBase):
-    def __init__(self, default_time_quantum: int = 20, alpha: float = 0.5) -> None:
+    def __init__(self, default_time_quantum: int = 20, alpha: float = 0.5, use_mean: bool = True) -> None:
         if isinstance(default_time_quantum, bool) or not isinstance(default_time_quantum, int) or default_time_quantum <= 0:
             raise ValueError("Time quantum must be a positive integer.")
         if (isinstance(alpha, bool) or not isinstance(alpha, (int, float))
@@ -19,6 +20,7 @@ class ProposedScheduler_1(SchedulerBase):
         self.ready_que: list[TaskCycle] = []
         self.default_time_quantum = default_time_quantum
         self.alpha = alpha  # Smoothing factor for EMA
+        self.use_mean = use_mean  # Whether to use mean or median for quantum calculation
 
         self.ema_burst_times: dict[str, float] = {}  # Store EMA burst times for each task
         self.run_times: dict[str, int] = {}  # Store run times for each task
@@ -36,10 +38,10 @@ class ProposedScheduler_1(SchedulerBase):
         self.run_times = {}
 
     def get_name(self) -> str:
-        return f"EMA-One-Stage-Quantum Scheduler, alpha={self.alpha})"
+        return f"EMA-One-Stage-Quantum Scheduler, alpha={self.alpha}, use_mean={self.use_mean}"
 
     def get_configuration(self) -> dict:
-        return {"default_time_quantum": self.default_time_quantum, "alpha": self.alpha}
+        return {"default_time_quantum": self.default_time_quantum, "alpha": self.alpha, "use_mean": self.use_mean}
 
     def remain_task_number(self) -> int:
         return len(self.ready_que)
@@ -90,10 +92,18 @@ class ProposedScheduler_1(SchedulerBase):
 
         # Calculate the average burst time of the tasks in the ready queue
         burst_times = [self.estimate_remaining_time(task.task_name) for task in self.ready_que]
-        
-        quantum = self.calculate_mean(burst_times)
+
+        if self.use_mean:
+            quantum = self.calculate_mean(burst_times)
+        else:
+            quantum = self.calculate_median(burst_times)
+
         if quantum <= 0:
-            pass
+            quantum = self.default_time_quantum
+
+        if isinstance(quantum, float):
+            quantum = round(quantum)
+        
         return quantum
 
 

@@ -12,9 +12,12 @@
             "program": "${workspaceFolder}/test_runner.py",
             "args": [
                 "--input",
-                "templates/sample_test.json",
+                "test_cases",
+                "--schedulers",
+                "configs/schedulers/all.json",
                 "--output",
-                "output"
+                "output",
+                "--multiple"
             ],
             "console": "integratedTerminal"
         }

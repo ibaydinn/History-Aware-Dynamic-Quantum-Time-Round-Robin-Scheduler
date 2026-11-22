@@ -23,3 +23,24 @@ with embedded scheduler settings still load, but those embedded settings are
 ignored; `--schedulers` is the source used by the runner.
 
 Python usage: `test_runner(input_file, output_folder, schedulers_file)`.
+## Random cycle counts per task
+
+Generator settings accept an inclusive integer range:
+
+```json
+{"cycle_count_min": 20, "cycle_count_max": 40}
+```
+
+Each task draws its own count reproducibly from the seeded nominal-workload stream.
+Paired workload groups with matching nominal settings/ranges share counts even
+when arrival mode or jitter differs. Each actual_burst_times list matches its count.
+Both bounds are required. Equal bounds give a fixed count. Without bounds,
+cycle_count retains its fixed-count behavior. A scenario's explicit cycle_count
+(without local bounds) overrides an inherited range. simulation_duration, when
+set, still takes precedence and derives counts from the release cutoff.
+Variable counts cannot use a shared cycle_multipliers list; use load_phases instead.
+
+The base configuration now uses 20–40 cycles per task, and load_transition uses
+30–50. Regenerate test cases to apply these settings; existing JSONs are unchanged.
+With different task lifetimes, nominal utilization describes their combined demand
+while active, not a constant utilization throughout the whole simulation.

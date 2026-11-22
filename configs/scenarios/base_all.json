@@ -3,20 +3,21 @@
         "name": "Cyclic RR scheduler benchmark",
         "description": "Seeded periodic task suites: target load, burst jitter, synchronous/asynchronous releases, workload transitions, and aging stress."
     },
-    "seed": 20261121,
+    "seed": 1910,
     "defaults": {
-        "task_count": 8,
-        "cycle_count": 30,
+        "task_count_min": 4,
+        "task_count_max": 12,
         "period_mode": "random",
         "period_min": 80,
         "period_max": 240,
         "period_step": 20,
         "utilization_tolerance_percent": 0.5,
         "arrival_mode": "zero",
-        "simulation_duration": 2400,
         "min_burst": 5,
         "random_burst_min": 5,
-        "random_burst_max": 30
+        "random_burst_max": 50,
+        "cycle_count_min": 10,
+        "cycle_count_max": 50
     },
     "scenarios": [
         {
@@ -120,7 +121,6 @@
             "id": "load_transition",
             "profile": "utilization",
             "utilization_percent": 75,
-            "cycle_count": 40,
             "load_phases": [
                 {
                     "until": 700,
@@ -134,7 +134,9 @@
                     "multiplier": 1.0
                 }
             ],
-            "repeats": 100
+            "repeats": 100,
+            "cycle_count_min": 30,
+            "cycle_count_max": 60
         },
         {
             "id": "aging_stress",

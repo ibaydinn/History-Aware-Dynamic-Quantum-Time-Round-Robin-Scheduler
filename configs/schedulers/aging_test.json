@@ -1,0 +1,39 @@
+{
+    "schedulers": [
+        {
+            "name": "HADQRR",
+            "type": "hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "history_length": 2
+            }
+        },
+        {
+            "name": "Aging 0.02",
+            "type": "proposed_2",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.5,
+                "aging_factor": 0.02
+            }
+        },
+                {
+            "name": "Aging 0.005",
+            "type": "proposed_2",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.5,
+                "aging_factor": 0.005
+            }
+        },
+        {
+            "name": "Aging 0.01",
+            "type": "proposed_2",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.5,
+                "aging_factor": 0.01
+            }
+        }
+    ]
+}
