@@ -123,14 +123,16 @@ class EnhancedHADQRR(SchedulerBase):
     def estimate_busrt_time(self, task_name: str):
         """Estimate the burst time for a task using EMA."""
         if task_name not in self.ema_burst_times:
-            # If no previous data, use default quantum as initial estimate
-            return self.default_time_quantum
+            return None
         else:
             return self.ema_burst_times[task_name]
 
     def estimate_remaining_time(self, task_name: str):
         """Estimate the remaining time for a task based on its EMA burst time and run time."""
         estimated_burst_time = self.estimate_busrt_time(task_name)
+        if estimated_burst_time is None:
+            return self.default_time_quantum  # If no EMA, use default quantum
+        
         current_run_time = self.run_times.get(task_name, 0)
         remaining_time = max(estimated_burst_time - current_run_time, 1)
         return remaining_time

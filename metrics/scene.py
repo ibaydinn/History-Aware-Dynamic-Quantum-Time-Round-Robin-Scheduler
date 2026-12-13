@@ -3,7 +3,7 @@ from copy import deepcopy
 import hashlib
 import json
 
-from .calculator import _statistics
+from .calculator import _statistics, OVERALL_METRICS
 
 
 def aggregate_scene_metrics(reports):
@@ -29,11 +29,11 @@ def aggregate_scene_metrics(reports):
             raise ValueError('Scene reports must share metadata and scheduler configuration.')
         overall = report['overall']
         tests[number] = input_hash
-        for name, value in overall.items():
-            if name != 'statistics':
-                values = per_test.setdefault(name, [])
-                if value is not None:
-                    values.append(value)
+        for name in ('cycle_count', *OVERALL_METRICS):
+            value = overall[name]
+            values = per_test.setdefault(name, [])
+            if value is not None:
+                values.append(value)
     if not tests:
         raise ValueError('At least one test report is required.')
     statistics = {name: _statistics(values) for name, values in per_test.items()}
