@@ -8,17 +8,17 @@
             }
         },
         {
+            "name": "EnhancedRR",
+            "type": "enhanced_rr",
+            "parameters": {}
+        },
+        {
             "name": "HADQRR",
             "type": "hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
                 "history_length": 2
             }
-        },
-        {
-            "name": "EnhancedRR",
-            "type": "enhanced_rr",
-            "parameters": {}
         },
         {
             "name": "EnhancedHADQRR",

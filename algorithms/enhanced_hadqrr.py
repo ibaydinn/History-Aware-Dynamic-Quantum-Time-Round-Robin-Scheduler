@@ -29,11 +29,10 @@ class EnhancedHADQRR(SchedulerBase):
         self.current_time: int = 0  # Track the current time for aging calculations
 
     def add_task_to_ready_queue(self, task_instance: TaskCycle | list[TaskCycle]) -> None:
-        if isinstance(task_instance, list):
-            self.ready_que.extend(task_instance)
-        else:
-            self.ready_since[task_instance] = self.current_time
-            self.ready_que.append(task_instance)
+        tasks = task_instance if isinstance(task_instance, list) else [task_instance]
+        for task in tasks:
+            self.ready_since[task] = None
+            self.ready_que.append(task)
 
     def reset(self) -> None:
         super().reset()
