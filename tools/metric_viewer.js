@@ -35,7 +35,10 @@ function parseReport(report, filename) {
   const scheduler = report.scheduler;
   const name = typeof scheduler?.name === 'string' && scheduler.name.trim() ? scheduler.name : filename.replace(/\.json$/i, '');
   return {
-    overall, label: name, filename,
+    overall, average: overall, label: name, filename,
+    weighted: averagedScene && report.weighted_overall
+      ? parseReport({...report, overall: report.weighted_overall, weighted_overall: null}, filename).overall
+      : null,
     scope: report.scope === 'scene' ? 'scene' : 'test',
     aggregation: averagedScene ? 'equal_weight_tests' : 'pooled',
     testCount: report.scope === 'scene' ? report.test_count : null,
@@ -66,6 +69,11 @@ if (typeof document !== 'undefined') (() => {
     parent.appendChild(n); return n;
   }
   function render() {
+    const available = runs.length > 0 && runs.every(run => run.weighted);
+    $('aggregation-label').hidden = !available;
+    if (!available) $('aggregation').value = 'average';
+    const weighted = available && $('aggregation').value === 'weighted';
+    for (const run of runs) run.overall = weighted ? run.weighted : run.average;
     const metrics = discoverMetrics(runs);
     for (const [key] of metrics) {
       if (!knownMetrics.has(key)) { knownMetrics.add(key); selected.add(key); }
@@ -85,6 +93,7 @@ if (typeof document !== 'undefined') (() => {
     $('explanation').textContent = relative
       ? 'Improvement = (baseline − result) / baseline × 100. Positive means a reduction; negative means an increase. Zero → zero is 0%; a nonzero result against zero is N/A.'
       : (runs.some(r=>r.aggregation==='equal_weight_tests') ? 'Scene values are averages per test, with equal weight for each test (including counts). Metric fields are read from the loaded reports.' : 'Each chart shows one overall metric. Metric fields are read from the loaded reports. Missing values are shown as N/A.');
+    if (weighted && !relative) $('explanation').textContent = 'Scene values use the combined workload across tests.';
     const hashes = new Set(runs.map(r => r.hash).filter(Boolean));
     const notes = [];
     if (hashes.size > 1) notes.push('Input hashes differ: these runs use different task inputs.');
@@ -96,12 +105,14 @@ if (typeof document !== 'undefined') (() => {
     const mismatch = mixedAggregation || new Set(runs.map(r=>r.scope)).size > 1 || hashes.size > 1 || new Set(runs.map(r => r.overall.cycle_count)).size > 1;
     if (relative && mismatch) notes.push('Improvement charts are unavailable until the loaded runs have matching inputs and cycle counts.');
     if (relative && runs.length === 1) notes.push('Load another scheduler report to compare with the baseline.');
+    if (weighted) notes.push('Weighted by cycles. Miss time uses missed cycles only. Switch count is the average per test. Maximum tardiness is the worst delay across all tests.');
+    if (!available && runs.some(r => r.weighted)) notes.push('Weighted view requires weighted summaries for all runs.');
     $('notice').textContent = notes.join(' ');
     $('runs').replaceChildren();
     for (const run of runs) {
       const item = element('div', null, $('runs'), { class: 'run' });
       const swatch = element('i', null, item, { class: 'swatch', 'aria-hidden': 'true' }); swatch.style.background = run.color;
-      const description = element('span', `${run.label}${run.scope==='scene'?` · ${run.testCount} tests`: ''} · ${format(metricValue(run, 'cycle_count'))} ${run.aggregation==='equal_weight_tests'?'cycles/test':'cycles'}`, item);
+      const description = element('span', `${run.label}${run.scope==='scene'?` · ${run.testCount} tests`: ''} · ${format(metricValue(run, 'cycle_count'))} ${!weighted && run.aggregation==='equal_weight_tests'?'cycles/test':'cycles'}`, item);
       description.title = `${run.filename}\n${run.hash || 'No input hash'}`;
       const remove = element('button', '×', item, { type: 'button', 'aria-label': `Remove ${run.label}` });
       remove.disabled = loading;
@@ -126,7 +137,7 @@ if (typeof document !== 'undefined') (() => {
         button.addEventListener('click', () => exportCharts(type, [key]));
       }
       element('h2', title, card);
-      element('p', relative ? '% improvement against selected baseline' : units + (displayed[0]?.aggregation==='equal_weight_tests'?' · average per test':''), card, { class: 'hint' });
+      element('p', relative ? '% improvement against selected baseline' : units + (weighted ? ' · weighted' : displayed[0]?.aggregation==='equal_weight_tests'?' · average per test':''), card, { class: 'hint' });
       const svg = document.createElementNS(ns, 'svg'); card.appendChild(svg);
       const height = 54 + displayed.length * 44, left = 30, right = 490, width = right - left;
       charts.push({ key, title, units, svg, height, checkbox });
@@ -203,7 +214,7 @@ if (typeof document !== 'undefined') (() => {
     for (const chart of items) {
       y += 20;
       textLine(chart.title, 24, 17);
-      textLine(mode === 'relative' ? '% improvement against selected baseline' : chart.units + (runs[0]?.aggregation==='equal_weight_tests'?' · average per test':''));
+      textLine(mode === 'relative' ? '% improvement against selected baseline' : chart.units + ($('aggregation').value==='weighted' ? ' · weighted' : runs[0]?.aggregation==='equal_weight_tests'?' · average per test':''));
       const copy = chart.svg.cloneNode(true);
       copy.setAttribute('x', 24); copy.setAttribute('y', y);
       copy.setAttribute('width', 650); copy.setAttribute('height', chart.height);
@@ -282,6 +293,7 @@ if (typeof document !== 'undefined') (() => {
   });
   $('clear').addEventListener('click', () => { runs = []; selected.clear(); knownMetrics.clear(); nextId = 0; baselineId = null; $('error').textContent = ''; render(); });
   for (const next of ['direct', 'relative']) $(next).addEventListener('click', () => { mode = next; render(); });
+  $('aggregation').addEventListener('change', render);
   $('baseline').addEventListener('change', () => { baselineId = Number($('baseline').value); render(); });
   render();
 })();

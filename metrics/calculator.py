@@ -9,7 +9,7 @@ _TIME_METRICS = ("turnaround_time", "response_time", "waiting_time")
 OVERALL_METRICS = ("average_waiting_time", "average_response_time",
                    "average_turnaround_time", "context_switch_count",
                    "context_switches_per_cycle", "deadline_miss_rate",
-                   "average_deadline_miss_time")
+                   "average_deadline_miss_time", "mean_tardiness_all_cycles", "maximum_tardiness")
 
 
 def _time(value, field):
@@ -159,6 +159,8 @@ def calculate_metrics(results: dict) -> dict:
         "overall": {"cycle_count": count, "context_switch_count": switches,
                     **_averages(totals, count),
                     "average_deadline_miss_time": miss_total / missed_count if missed_count else 0,
+                    "maximum_tardiness": max((c["deadline_miss_time"] for c in per_cycle), default=None),
+                    "mean_tardiness_all_cycles": miss_total / count if count else None,
                     "deadline_miss_rate": 100 * missed_count / count if count else 0,
                     "context_switches_per_cycle": switches / count if count else None,
                     "statistics": {

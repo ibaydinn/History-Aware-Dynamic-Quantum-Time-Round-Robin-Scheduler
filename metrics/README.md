@@ -13,6 +13,8 @@ Waiting therefore includes delays caused by the preceding cycle.
 | context_switch_count | Changes between cycle identities, including cycle/idle transitions. |
 | context_switches_per_cycle | Context switches / completed cycle count. |
 | deadline_miss_rate | 100 * late cycles / completed cycles (percentage). |
+| maximum_tardiness | Largest positive deadline delay, zero if all cycles finish on time, null for empty tests. Scene overall averages test maxima. Weighted view takes the largest delay across all tests. |
+| mean_tardiness_all_cycles | Sum of lateness divided by all completed cycles, including on-time zeros. Null for an empty test. |
 | average_deadline_miss_time | Sum of lateness / late cycle count; missed cycles only. Zero if no misses. |
 
 Deadline is expected arrival + period; period zero uses requested burst_time instead.
@@ -65,10 +67,21 @@ no-miss tests contribute zero average deadline miss time. Counts can be fraction
 `per_test_statistics` describes variation of these values between tests. This is
 not pooled cycle statistics. The scene input hash identifies the numbered input
 set independently of scheduler; reports require matching scheduler and metadata.
-Legacy extra metrics are ignored when aggregating; all seven selected fields and
+Legacy extra metrics are ignored when aggregating; all nine selected fields and
 cycle_count must be present.
 
 The viewer still discovers fields from loaded reports. Existing saved reports are
 not rewritten: recalculate metrics from saved simulation results (and rebuild scene
 summaries) or rerun the runner to remove the old fields. Slowdown, continuous waiting,
-tardiness aliases/variants and standalone deadline_miss_count are no longer emitted.
+other tardiness variants and standalone deadline_miss_count are no longer emitted.
+
+### Two scene views
+
+The same scene JSON includes both overall (equal weight per test, including zero
+miss time for no-miss tests) and weighted_overall. The latter uses total cycles
+for cycle_count, cycle-weighted time means, total switches / total cycles,
+total misses / total cycles as a percentage and total lateness / total misses.
+An empty denominator yields null. Context switch count remains per test in both.
+The missed-cycle count comes from overall.statistics.deadline_miss_time.count.
+per_test_statistics continues to describe variation between tests. In the metric
+viewer select Scene average → Weighted when all loaded files contain both views.

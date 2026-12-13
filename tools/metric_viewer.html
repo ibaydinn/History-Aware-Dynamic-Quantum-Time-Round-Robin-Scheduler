@@ -249,7 +249,9 @@
         <p id="error" role="alert"></p>
         <div class="modes" role="group" aria-label="Comparison mode"><button id="direct" type="button"
                 aria-pressed="true">Direct values</button><button id="relative" type="button"
-                aria-pressed="false">Improvement ±%</button><label id="baseline-label" hidden>Baseline <select
+                aria-pressed="false">Improvement ±%</button><label id="aggregation-label" hidden>Scene average
+                <select id="aggregation"><option value="average">Equal per test</option>
+                <option value="weighted">Weighted</option></select></label><label id="baseline-label" hidden>Baseline <select
                     id="baseline" aria-label="Baseline scheduler"></select></label></div>
         <p id="explanation" class="hint"></p>
         <p id="notice" role="status"></p>

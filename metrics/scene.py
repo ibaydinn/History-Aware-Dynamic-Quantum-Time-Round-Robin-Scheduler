@@ -15,6 +15,7 @@ def aggregate_scene_metrics(reports):
     scheduler = metadata = None
     tests = {}
     per_test = {}
+    missed_cycles = 0
     for report in reports:
         number = report.get('test_number')
         if type(number) is not int or number < 1 or number in tests:
@@ -28,21 +29,42 @@ def aggregate_scene_metrics(reports):
         elif report['scheduler'] != scheduler or report.get('metadata', {}) != metadata:
             raise ValueError('Scene reports must share metadata and scheduler configuration.')
         overall = report['overall']
+        # The existing missed-only distribution records the exact denominator.
+        missed_cycles += overall['statistics']['deadline_miss_time']['count']
         tests[number] = input_hash
         for name in ('cycle_count', *OVERALL_METRICS):
-            value = overall[name]
+            if name == 'maximum_tardiness' and name not in overall:
+                # Older reports already store the largest missed deadline delay.
+                value = (overall['statistics']['deadline_miss_time']['max'] or 0) if overall['cycle_count'] else None
+            else:
+                value = overall[name]
             values = per_test.setdefault(name, [])
             if value is not None:
                 values.append(value)
     if not tests:
         raise ValueError('At least one test report is required.')
     statistics = {name: _statistics(values) for name, values in per_test.items()}
+    average = {name: stats['mean'] for name, stats in statistics.items()}
+    counts = per_test['cycle_count']
+    cycles = sum(counts)
+    weighted = {'cycle_count': cycles, 'context_switch_count': average['context_switch_count']}
+    # Zero-cycle tests have undefined time averages and contribute no weight.
+    nonempty = [n for n in counts if n]
+    for key in ('average_waiting_time', 'average_response_time', 'average_turnaround_time',
+                'mean_tardiness_all_cycles'):
+        total = sum(n * value for n, value in zip(nonempty, per_test[key], strict=True))
+        weighted[key] = total / cycles if cycles else None
+        if key == 'mean_tardiness_all_cycles':
+            weighted['average_deadline_miss_time'] = total / missed_cycles if missed_cycles else None
+    weighted['maximum_tardiness'] = statistics['maximum_tardiness']['max']
+    weighted['deadline_miss_rate'] = 100 * missed_cycles / cycles if cycles else None
+    weighted['context_switches_per_cycle'] = sum(per_test['context_switch_count']) / cycles if cycles else None
     signature = json.dumps(sorted(tests.items()), separators=(',', ':')).encode('utf-8')
     return {
         'scope': 'scene', 'metadata': metadata, 'scheduler': scheduler,
         'test_count': len(tests), 'test_numbers': sorted(tests),
         'scene_input_hash': 'sha256:' + hashlib.sha256(signature).hexdigest(),
         'aggregation': 'equal_weight_tests',
-        'overall': {name: stats['mean'] for name, stats in statistics.items()},
+        'overall': average, 'weighted_overall': weighted,
         'per_test_statistics': statistics,
     }

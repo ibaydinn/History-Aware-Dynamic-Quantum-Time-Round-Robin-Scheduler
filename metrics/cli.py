@@ -30,6 +30,8 @@ def main(argv=None):
     for name in ("turnaround_time", "response_time", "waiting_time"):
         print(f"Average {name.replace('_', ' ')}: {_format(overall['average_' + name])}")
     print(f"Average deadline miss time (missed cycles): {_format(overall['average_deadline_miss_time'])}")
+    print(f"Maximum tardiness: {_format(overall['maximum_tardiness'])}")
+    print(f"Mean tardiness (all cycles): {_format(overall['mean_tardiness_all_cycles'])}")
     print(f"Deadline miss rate: {_format(overall['deadline_miss_rate'])}%")
     print(f"Context switches per cycle: {_format(overall['context_switches_per_cycle'])}")
     print("\nOverall cycle statistics (population std dev; interpolated P95):")
