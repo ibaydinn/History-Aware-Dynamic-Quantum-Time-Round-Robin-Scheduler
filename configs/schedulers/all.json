@@ -21,31 +21,13 @@
             "parameters": {}
         },
         {
-            "name": "ProposedScheduler_Mean",
-            "type": "proposed_1",
+            "name": "EnhancedHADQRR",
+            "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
                 "alpha": 0.5,
-                "use_mean": true
-            }
-        },
-        {
-            "name": "ProposedScheduler_2",
-            "type": "proposed_2",
-            "parameters": {
-                "default_time_quantum": 10,
-                "alpha": 0.5,
-                "aging_factor": 0.01    
-            }
-        },
-        {
-            "name": "ProposedScheduler_3",
-            "type": "proposed_3",
-            "parameters": {
-                "default_time_quantum": 10,
-                "alpha": 0.5,
-                "high_alpha": 0.9,
-                "change_threshold": 0.25
+                "use_mean": true,
+                "aging_factor": 0.01
             }
         }
     ]

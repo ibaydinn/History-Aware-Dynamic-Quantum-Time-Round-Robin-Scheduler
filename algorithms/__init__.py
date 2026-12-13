@@ -3,9 +3,7 @@ from scheduler_simulator.scheduler_base import SchedulerBase
 from .round_robin import RoundRobinScheduler, create_round_robin_from_config
 from .hadqrr import HADQRRScheduler, create_hadqrr_from_config
 from .enhanced_rr import EnhancedRR, create_err_scheduler_from_config
-from .proposed_1 import ProposedScheduler_1, create_proposed_scheduler_1_from_config
-from .proposed_3 import ProposedScheduler_3, create_proposed_scheduler_3_from_config
-from .proposed_2 import ProposedScheduler_2, create_proposed_scheduler_2_from_config
+from .enhanced_hadqrr import EnhancedHADQRR, create_enhanced_hadqrr_from_config
 
 
 def create_scheduler_from_config(config: dict) -> 'SchedulerBase':
@@ -21,10 +19,7 @@ def create_scheduler_from_config(config: dict) -> 'SchedulerBase':
         "round_robin": (create_round_robin_from_config, {"time_quantum"}),
         "hadqrr": (create_hadqrr_from_config, {"default_time_quantum", "history_length"}),
         "enhanced_rr": (create_err_scheduler_from_config, set()),
-        "proposed_1": (create_proposed_scheduler_1_from_config, {"default_time_quantum", "alpha", "use_mean"}),
-        "proposed_3": (create_proposed_scheduler_3_from_config,
-                                {"default_time_quantum", "alpha", "high_alpha", "change_threshold", "use_mean"}),
-        "proposed_2": (create_proposed_scheduler_2_from_config, {"default_time_quantum", "alpha", "aging_factor"}),
+        "enhanced_hadqrr": (create_enhanced_hadqrr_from_config, {"default_time_quantum", "alpha", "use_mean", "aging_factor"}),
 
     }
     scheduler_type = scheduler_type.lower()

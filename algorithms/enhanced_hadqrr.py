@@ -2,14 +2,14 @@ from math import isfinite
 from scheduler_simulator import SchedulerBase
 from scheduler_simulator import TaskCycle
 
-def create_proposed_scheduler_4_from_config(config: dict) -> 'ProposedScheduler_4':
+def create_enhanced_hadqrr_from_config(config: dict) -> 'EnhancedHADQRR':
     default_time_quantum = config.get("default_time_quantum", 20)
     alpha = config.get("alpha", 0.5)
     use_mean = config.get("use_mean", True)
     aging_factor = config.get("aging_factor", 0.0)
-    return ProposedScheduler_4(default_time_quantum=default_time_quantum, alpha=alpha, use_mean=use_mean, aging_factor=aging_factor)
+    return EnhancedHADQRR(default_time_quantum=default_time_quantum, alpha=alpha, use_mean=use_mean, aging_factor=aging_factor)
 
-class ProposedScheduler_4(SchedulerBase):
+class EnhancedHADQRR(SchedulerBase):
     def __init__(self, default_time_quantum: int = 20, alpha: float = 0.5, use_mean: bool = True, aging_factor: float = 0.0) -> None:
         if isinstance(default_time_quantum, bool) or not isinstance(default_time_quantum, int) or default_time_quantum <= 0:
             raise ValueError("Time quantum must be a positive integer.")
@@ -43,10 +43,10 @@ class ProposedScheduler_4(SchedulerBase):
         self.current_time = 0
 
     def get_name(self) -> str:
-        return f"EMA-One-Stage-Quantum Scheduler, alpha={self.alpha}, use_mean={self.use_mean}"
+        return f"Enhanced HADQRR (α={self.alpha}, mean={'yes' if self.use_mean else 'no'}, aging_factor={self.aging_factor})"
 
     def get_configuration(self) -> dict:
-        return {"default_time_quantum": self.default_time_quantum, "alpha": self.alpha, "use_mean": self.use_mean}
+        return {"default_time_quantum": self.default_time_quantum, "alpha": self.alpha, "use_mean": self.use_mean, "aging_factor": self.aging_factor}
 
     def remain_task_number(self) -> int:
         return len(self.ready_que)
