@@ -28,6 +28,15 @@ function parseReport(report, filename) {
     if (value !== null && typeof value === 'object') continue;
     if (value !== null && (typeof value !== 'number' || !Number.isFinite(value) || value < 0)) throw Error(`Invalid or missing ${key}.`);
     if (key.endsWith('_count') && (value === null || (!averagedScene && !Number.isSafeInteger(value)))) throw Error(`${key} must be a non-negative integer.`);
+    if (key === 'context_switch_count') {
+      // Legacy single-test reports may only provide the raw count.
+      const cycles = report.overall.cycle_count;
+      if (report.scope !== 'scene' && !('context_switches_per_cycle' in report.overall) &&
+          Number.isSafeInteger(cycles) && cycles >= 0) {
+        overall.context_switches_per_cycle = cycles ? value / cycles : null;
+      }
+      continue;
+    }
     overall[key] = value;
   }
   if (!Object.keys(overall).length) throw Error('Expected at least one scalar overall metric.');

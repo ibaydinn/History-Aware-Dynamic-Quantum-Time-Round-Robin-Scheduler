@@ -7,7 +7,7 @@ from statistics import mean, median, pstdev
 
 _TIME_METRICS = ("turnaround_time", "response_time", "waiting_time")
 OVERALL_METRICS = ("average_waiting_time", "average_response_time",
-                   "average_turnaround_time", "context_switch_count",
+                   "average_turnaround_time",
                    "context_switches_per_cycle", "deadline_miss_rate",
                    "average_deadline_miss_time", "mean_tardiness_all_cycles", "maximum_tardiness")
 
@@ -156,7 +156,7 @@ def calculate_metrics(results: dict) -> dict:
         **{key: deepcopy(results[key]) for key in ("metadata", "test_number") if key in results},
         "scheduler": deepcopy(results.get("scheduler")),
         "task_input_hash": results.get("task_input_hash"),
-        "overall": {"cycle_count": count, "context_switch_count": switches,
+        "overall": {"cycle_count": count,
                     **_averages(totals, count),
                     "average_deadline_miss_time": miss_total / missed_count if missed_count else 0,
                     "maximum_tardiness": max((c["deadline_miss_time"] for c in per_cycle), default=None),

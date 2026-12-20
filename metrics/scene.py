@@ -47,18 +47,17 @@ def aggregate_scene_metrics(reports):
     average = {name: stats['mean'] for name, stats in statistics.items()}
     counts = per_test['cycle_count']
     cycles = sum(counts)
-    weighted = {'cycle_count': cycles, 'context_switch_count': average['context_switch_count']}
+    weighted = {'cycle_count': cycles}
     # Zero-cycle tests have undefined time averages and contribute no weight.
     nonempty = [n for n in counts if n]
     for key in ('average_waiting_time', 'average_response_time', 'average_turnaround_time',
-                'mean_tardiness_all_cycles'):
+                'mean_tardiness_all_cycles', 'context_switches_per_cycle'):
         total = sum(n * value for n, value in zip(nonempty, per_test[key], strict=True))
         weighted[key] = total / cycles if cycles else None
         if key == 'mean_tardiness_all_cycles':
             weighted['average_deadline_miss_time'] = total / missed_cycles if missed_cycles else None
     weighted['maximum_tardiness'] = statistics['maximum_tardiness']['max']
     weighted['deadline_miss_rate'] = 100 * missed_cycles / cycles if cycles else None
-    weighted['context_switches_per_cycle'] = sum(per_test['context_switch_count']) / cycles if cycles else None
     signature = json.dumps(sorted(tests.items()), separators=(',', ':')).encode('utf-8')
     return {
         'scope': 'scene', 'metadata': metadata, 'scheduler': scheduler,

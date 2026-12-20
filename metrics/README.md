@@ -10,7 +10,6 @@ Waiting therefore includes delays caused by the preceding cycle.
 | average_waiting_time | Mean of completion - expected arrival - actual CPU execution. |
 | average_response_time | Mean of first execution - expected arrival. |
 | average_turnaround_time | Mean of completion - expected arrival. |
-| context_switch_count | Changes between cycle identities, including cycle/idle transitions. |
 | context_switches_per_cycle | Context switches / completed cycle count. |
 | deadline_miss_rate | 100 * late cycles / completed cycles (percentage). |
 | maximum_tardiness | Largest positive deadline delay, zero if all cycles finish on time, null for empty tests. Scene overall averages test maxima. Weighted view takes the largest delay across all tests. |
@@ -67,7 +66,7 @@ no-miss tests contribute zero average deadline miss time. Counts can be fraction
 `per_test_statistics` describes variation of these values between tests. This is
 not pooled cycle statistics. The scene input hash identifies the numbered input
 set independently of scheduler; reports require matching scheduler and metadata.
-Legacy extra metrics are ignored when aggregating; all nine selected fields and
+Legacy extra metrics are ignored when aggregating; all eight selected fields and
 cycle_count must be present.
 
 The viewer still discovers fields from loaded reports. Existing saved reports are
@@ -81,7 +80,7 @@ The same scene JSON includes both overall (equal weight per test, including zero
 miss time for no-miss tests) and weighted_overall. The latter uses total cycles
 for cycle_count, cycle-weighted time means, total switches / total cycles,
 total misses / total cycles as a percentage and total lateness / total misses.
-An empty denominator yields null. Context switch count remains per test in both.
+An empty denominator yields null.
 The missed-cycle count comes from overall.statistics.deadline_miss_time.count.
 per_test_statistics continues to describe variation between tests. In the metric
 viewer select Scene average → Weighted when all loaded files contain both views.

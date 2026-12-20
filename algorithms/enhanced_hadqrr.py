@@ -6,11 +6,11 @@ def create_enhanced_hadqrr_from_config(config: dict) -> 'EnhancedHADQRR':
     default_time_quantum = config.get("default_time_quantum", 20)
     alpha = config.get("alpha", 0.5)
     use_mean = config.get("use_mean", True)
-    aging_factor = config.get("aging_factor", 0.0)
+    aging_factor = config.get("aging_factor", 0.01)
     return EnhancedHADQRR(default_time_quantum=default_time_quantum, alpha=alpha, use_mean=use_mean, aging_factor=aging_factor)
 
 class EnhancedHADQRR(SchedulerBase):
-    def __init__(self, default_time_quantum: int = 20, alpha: float = 0.5, use_mean: bool = True, aging_factor: float = 0.0) -> None:
+    def __init__(self, default_time_quantum: int = 20, alpha: float = 0.5, use_mean: bool = True, aging_factor: float = 0.01) -> None:
         if isinstance(default_time_quantum, bool) or not isinstance(default_time_quantum, int) or default_time_quantum <= 0:
             raise ValueError("Time quantum must be a positive integer.")
         if (isinstance(alpha, bool) or not isinstance(alpha, (int, float))
@@ -96,8 +96,8 @@ class EnhancedHADQRR(SchedulerBase):
 
     def calculate_new_ema(self, task_name: str, actual_burst_time: int) -> float:
         previous_ema = self.ema_burst_times.get(task_name, actual_burst_time)
-        new_ema = (self.alpha * actual_burst_time) + ((1 - self.alpha) * previous_ema)
-        return new_ema
+        # A zero prediction error must leave the estimate unchanged.
+        return previous_ema + self.alpha * (actual_burst_time - previous_ema)
 
     def calculate_quantum(self):
         if not self.ready_que:

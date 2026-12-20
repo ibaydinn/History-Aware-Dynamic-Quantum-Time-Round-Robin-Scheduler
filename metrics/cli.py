@@ -26,7 +26,6 @@ def main(argv=None):
         return
     overall = report["overall"]
     print(f"Completed cycles: {overall['cycle_count']}")
-    print(f"Context switches: {overall['context_switch_count']} (cycle changes and cycle/idle transitions)")
     for name in ("turnaround_time", "response_time", "waiting_time"):
         print(f"Average {name.replace('_', ' ')}: {_format(overall['average_' + name])}")
     print(f"Average deadline miss time (missed cycles): {_format(overall['average_deadline_miss_time'])}")
