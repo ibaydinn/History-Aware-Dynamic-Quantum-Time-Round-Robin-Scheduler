@@ -16,13 +16,25 @@ python3 test_runner.py --input test_cases --schedulers configs/schedulers/all.js
 python3 test_runner.py --input test_cases/SCENARIO.json --schedulers configs/schedulers/all.json --output output/SCENARIO
 ```
 
+## Run With a Context Switch Cost
+
+```bash
+python3 test_runner.py --input test_cases --schedulers configs/schedulers/all.json --output output_switch_cost --multiple --switch-cost 1
+```
+
+`--switch-cost` works with every command above and takes the same inputs. It sets
+the time units that pass before the CPU starts a different task cycle. The default
+is 0, which uses the ordinary `Simulator`. Any larger value uses
+`SwitchCostSimulator` (`scheduler_simulator/switch_cost_simulator.py`). Use a
+separate output folder, since runs with and without a cost have the same file names.
+
 Scenario JSON files contain `metadata` and numbered `tests`. Scheduler settings
 live in `configs/schedulers/all.json` under a `schedulers` list. The selected
 scheduler file is used for every scenario in a batch. Existing scenario files
 with embedded scheduler settings still load, but those embedded settings are
 ignored; `--schedulers` is the source used by the runner.
 
-Python usage: `test_runner(input_file, output_folder, schedulers_file)`.
+Python usage: `test_runner(input_file, output_folder, schedulers_file, switch_cost=0)`.
 ## Random cycle counts per task
 
 Generator settings accept an inclusive integer range:

@@ -8,6 +8,11 @@
 - `task_cycles`: completed cycles in completion order. Each contains its task name, cycle number, arrival time, remaining burst, start/end, and execution intervals.
 - `idle_intervals`: scheduler-recorded idle start/end times.
 
+`SwitchCostSimulator.get_results()` adds two fields:
+
+- `context_switch_cost`: time units spent on each switch.
+- `context_switch_intervals`: start/end time of each switch and the task name and cycle number it leads to.
+
 Call `get_results()` after `run()` finishes. Cycle numbers start at zero. `arrival_time` is the scheduled arrival. Intervals are `[start_time, end_time)`. In-flight cycles are internal generator state and are not exported.
 
 The result is assembled from existing objects. No separate event history or per-step log is maintained. Callbacks and internal generator state are excluded. Eligibility and actual generation timestamps are not exported.

@@ -33,6 +33,8 @@ def main(argv=None):
     print(f"Mean tardiness (all cycles): {_format(overall['mean_tardiness_all_cycles'])}")
     print(f"Deadline miss rate: {_format(overall['deadline_miss_rate'])}%")
     print(f"Context switches per cycle: {_format(overall['context_switches_per_cycle'])}")
+    if "context_switch_time_percent" in overall:
+        print(f"Context switch time: {_format(overall['context_switch_time_percent'])}%")
     print("\nOverall cycle statistics (population std dev; interpolated P95):")
     for name, stats in overall["statistics"].items():
         label = name.replace("_", " ")

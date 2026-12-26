@@ -24,6 +24,11 @@ of the same cycle does not. Initial dispatch at zero does not count; initial idl
 followed by execution does. Implicit gaps count as idle. No trailing idle is invented.
 This measures transition counts, not switching cost.
 
+Results from `SwitchCostSimulator` also give `context_switch_time_percent`: switch
+time as a percentage of execution plus switch time. Switch intervals are not counted
+as idle gaps, so the number of switches is defined in the same way. Waiting time then
+includes the switch time. Moving to idle is counted as a switch but costs no time.
+
 `cycle_count` remains workload information. `overall.statistics` retains distributions
 for waiting_time, response_time, turnaround_time and deadline_miss_time (missed cycles
 only). Each has count, mean, min, max, median, population std_dev and interpolated P95

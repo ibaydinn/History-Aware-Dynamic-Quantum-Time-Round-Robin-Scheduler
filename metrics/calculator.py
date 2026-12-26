@@ -47,6 +47,8 @@ def calculate_metrics(results: dict) -> dict:
     Context switches count changes between (task name, cycle number) identities
     and transitions to/from idle. First dispatch and contiguous intervals of the
     same cycle do not count.
+    With a context switch cost, waiting also includes the switch time, and
+    context_switch_time_percent gives its share of execution plus switch time.
     Empty inputs have zero switches and None for undefined averages.
     """
     if not isinstance(results, dict) or not isinstance(results.get("task_cycles"), list):
@@ -142,6 +144,24 @@ def calculate_metrics(results: dict) -> dict:
         if b <= a:
             raise ValueError("Idle intervals must have positive duration.")
         timeline.append((a, b, None))
+    switch_intervals = results.get("context_switch_intervals")
+    switch_time = 0
+    if switch_intervals is not None:
+        if not isinstance(switch_intervals, list):
+            raise ValueError("context_switch_intervals must be a list.")
+        for interval in switch_intervals:
+            if not isinstance(interval, dict):
+                raise ValueError("Context switch intervals must be dictionaries.")
+            a = _time(interval.get("start_time"), "switch start_time")
+            b = _time(interval.get("end_time"), "switch end_time")
+            identity = (interval.get("task_name"), interval.get("cycle_number"))
+            if b <= a:
+                raise ValueError("Context switch intervals must have positive duration.")
+            if identity not in identities:
+                raise ValueError("Context switch intervals must refer to a completed cycle.")
+            switch_time += b - a
+            # The switch leads into this cycle, so it is one transition and not a CPU gap.
+            timeline.append((a, b, identity))
     timeline.sort(key=lambda interval: (interval[0], interval[1]))
     # A CPU gap is idle even if a producer omitted explicit idle records.
     switches = int(bool(timeline) and timeline[0][0] > 0 and timeline[0][2] is not None)
@@ -152,8 +172,12 @@ def calculate_metrics(results: dict) -> dict:
             switches += int(previous[2] is not None) + int(current[2] is not None)
         elif current[2] != previous[2]:
             switches += 1
+    busy_time = sum(item["turnaround_time"] - item["waiting_time"] for item in per_cycle)
+    switch_metrics = {} if switch_intervals is None else {
+        "context_switch_time_percent": 100 * switch_time / (busy_time + switch_time) if busy_time else None}
     return {
-        **{key: deepcopy(results[key]) for key in ("metadata", "test_number") if key in results},
+        **{key: deepcopy(results[key]) for key in ("metadata", "test_number", "context_switch_cost")
+           if key in results},
         "scheduler": deepcopy(results.get("scheduler")),
         "task_input_hash": results.get("task_input_hash"),
         "overall": {"cycle_count": count,
@@ -163,6 +187,7 @@ def calculate_metrics(results: dict) -> dict:
                     "mean_tardiness_all_cycles": miss_total / count if count else None,
                     "deadline_miss_rate": 100 * missed_count / count if count else 0,
                     "context_switches_per_cycle": switches / count if count else None,
+                    **switch_metrics,
                     "statistics": {
                         **{name: _statistics(c[name] for c in per_cycle) for name in _TIME_METRICS},
                         "deadline_miss_time": _statistics(c["deadline_miss_time"] for c in per_cycle

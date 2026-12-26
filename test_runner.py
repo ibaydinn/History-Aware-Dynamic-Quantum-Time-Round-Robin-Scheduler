@@ -1,5 +1,5 @@
 from metrics import calculate_metrics, aggregate_scene_metrics
-from scheduler_simulator import Simulator
+from scheduler_simulator import Simulator, SwitchCostSimulator
 from scheduler_simulator.task_definition import create_task_from_json
 from pathlib import Path
 import re
@@ -14,10 +14,15 @@ def parse_arguments():
     parser.add_argument("--schedulers", type=str, required=True, help="Path to the scheduler configuration JSON file.")
     parser.add_argument("--output", type=str, required=True, help="Path to the output folder where results and metrics will be saved.")
     parser.add_argument("--multiple", action="store_true", help="Set this flag if the input file contains multiple test cases.")
+    parser.add_argument("--switch-cost", type=float, default=0,
+                        help="Time units spent on each context switch (default: 0, switches are free).")
 
     return parser.parse_args()
 
-def test_runner(input_file: str, output_folder: str, schedulers_file: str) -> None:
+def test_runner(input_file: str, output_folder: str, schedulers_file: str, switch_cost: int | float = 0) -> None:
+    # Whole-number costs stay integers so that all recorded times are integers too.
+    if isinstance(switch_cost, float) and switch_cost.is_integer():
+        switch_cost = int(switch_cost)
     with open(input_file, "r", encoding="utf-8") as f:
         test_data = json.load(f)
     if not isinstance(test_data, dict):
@@ -57,7 +62,7 @@ def test_runner(input_file: str, output_folder: str, schedulers_file: str) -> No
         number = test["number"]
         print(f"Running test {number} ({index}/{len(tests)})")
         definitions = [create_task_from_json(task) for task in test["tasks"]]
-        simulator = Simulator()
+        simulator = SwitchCostSimulator(switch_cost) if switch_cost else Simulator()
         simulator.load_task_definitions(definitions)
         folder = Path(output_folder) / "index" / str(number)
         folder.mkdir(parents=True, exist_ok=True)
@@ -106,11 +111,11 @@ def main():
             output_subdir = Path(args.output) / json_file.stem
             output_subdir.mkdir(parents=True, exist_ok=True)
             print(f"Running test runner for {json_file}...")
-            test_runner(str(json_file), str(output_subdir), args.schedulers)
+            test_runner(str(json_file), str(output_subdir), args.schedulers, args.switch_cost)
         
     else:
         # Run the test runner with the provided input and output paths
-        test_runner(args.input, args.output, args.schedulers)
+        test_runner(args.input, args.output, args.schedulers, args.switch_cost)
 
 
 if __name__ == "__main__":
