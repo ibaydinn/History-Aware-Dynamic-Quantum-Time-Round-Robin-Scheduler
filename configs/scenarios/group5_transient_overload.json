@@ -1,0 +1,44 @@
+{
+    "metadata": {
+        "name": "Thesis Group 5: transient overload",
+        "description": "Demand rises from 75% to about 125% and returns to 75%."
+    },
+    "seed": 1915,
+    "defaults": {
+        "task_count_min": 4,
+        "task_count_max": 12,
+        "period_mode": "random",
+        "period_min": 80,
+        "period_max": 240,
+        "period_step": 20,
+        "utilization_tolerance_percent": 0.5,
+        "arrival_mode": "zero",
+        "min_burst": 5,
+        "cycle_count_min": 10,
+        "cycle_count_max": 50,
+        "repeats": 100,
+        "profile": "utilization",
+        "utilization_percent": 100
+    },
+    "scenarios": [
+        {
+            "id": "load_transition",
+            "utilization_percent": 75,
+            "cycle_count_min": 70,
+            "cycle_count_max": 100,
+            "load_phases": [
+                {
+                    "until": 1400,
+                    "multiplier": 1
+                },
+                {
+                    "until": 3500,
+                    "multiplier": 1.67
+                },
+                {
+                    "multiplier": 1
+                }
+            ]
+        }
+    ]
+}

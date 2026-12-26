@@ -1,0 +1,80 @@
+{
+    "metadata": {
+        "name": "Thesis Group 6: release patterns and task mix",
+        "description": "Simultaneous and staggered releases, and three task mixes with and without deviation."
+    },
+    "seed": 1916,
+    "defaults": {
+        "task_count_min": 4,
+        "task_count_max": 12,
+        "period_mode": "random",
+        "period_min": 80,
+        "period_max": 240,
+        "period_step": 20,
+        "utilization_tolerance_percent": 0.5,
+        "arrival_mode": "zero",
+        "min_burst": 5,
+        "cycle_count_min": 10,
+        "cycle_count_max": 50,
+        "repeats": 100,
+        "profile": "utilization",
+        "utilization_percent": 100
+    },
+    "scenarios": [
+        {
+            "id": "sync",
+            "arrival_mode": "zero",
+            "workload_group": "arrival"
+        },
+        {
+            "id": "async",
+            "arrival_mode": "random",
+            "workload_group": "arrival"
+        },
+        {
+            "id": "short_dominated",
+            "weight_distribution": "bimodal",
+            "short_fraction": 0.75,
+            "long_weight": 10,
+            "workload_group": "mix"
+        },
+        {
+            "id": "balanced",
+            "weight_distribution": "bimodal",
+            "short_fraction": 0.5,
+            "long_weight": 10,
+            "workload_group": "mix"
+        },
+        {
+            "id": "long_dominated",
+            "weight_distribution": "bimodal",
+            "short_fraction": 0.25,
+            "long_weight": 10,
+            "workload_group": "mix"
+        },
+        {
+            "id": "short_dominated_jitter20",
+            "weight_distribution": "bimodal",
+            "short_fraction": 0.75,
+            "long_weight": 10,
+            "workload_group": "mix",
+            "jitter_percent": 20
+        },
+        {
+            "id": "balanced_jitter20",
+            "weight_distribution": "bimodal",
+            "short_fraction": 0.5,
+            "long_weight": 10,
+            "workload_group": "mix",
+            "jitter_percent": 20
+        },
+        {
+            "id": "long_dominated_jitter20",
+            "weight_distribution": "bimodal",
+            "short_fraction": 0.25,
+            "long_weight": 10,
+            "workload_group": "mix",
+            "jitter_percent": 20
+        }
+    ]
+}

@@ -1,0 +1,74 @@
+{
+    "schedulers": [
+        {
+            "name": "EHADQRR_aging_factor_0",
+            "type": "enhanced_hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.3,
+                "use_mean": true,
+                "aging_factor": 0
+            }
+        },
+        {
+            "name": "EHADQRR_aging_factor_0p001",
+            "type": "enhanced_hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.3,
+                "use_mean": true,
+                "aging_factor": 0.001
+            }
+        },
+        {
+            "name": "EHADQRR_aging_factor_0p005",
+            "type": "enhanced_hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.3,
+                "use_mean": true,
+                "aging_factor": 0.005
+            }
+        },
+        {
+            "name": "EHADQRR_aging_factor_0p01",
+            "type": "enhanced_hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.3,
+                "use_mean": true,
+                "aging_factor": 0.01
+            }
+        },
+        {
+            "name": "EHADQRR_aging_factor_0p025",
+            "type": "enhanced_hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.3,
+                "use_mean": true,
+                "aging_factor": 0.025
+            }
+        },
+        {
+            "name": "EHADQRR_aging_factor_0p05",
+            "type": "enhanced_hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.3,
+                "use_mean": true,
+                "aging_factor": 0.05
+            }
+        },
+        {
+            "name": "EHADQRR_aging_factor_0p1",
+            "type": "enhanced_hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.3,
+                "use_mean": true,
+                "aging_factor": 0.1
+            }
+        }
+    ]
+}

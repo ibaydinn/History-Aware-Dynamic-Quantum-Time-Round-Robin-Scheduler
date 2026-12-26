@@ -17,7 +17,7 @@
             "type": "hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
-                "history_length": 2
+                "history_length": 10
             }
         },
         {
@@ -25,19 +25,9 @@
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
-                "alpha": 0.5,
+                "alpha": 0.3,
                 "use_mean": true,
                 "aging_factor": 0.01
-            }
-        },
-        {
-            "name": "EnhancedHADQRR-without-Aging",
-            "type": "enhanced_hadqrr",
-            "parameters": {
-                "default_time_quantum": 10,
-                "alpha": 0.5,
-                "use_mean": true,
-                "aging_factor": 0
             }
         }
     ]

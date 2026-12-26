@@ -1,0 +1,40 @@
+{
+    "metadata": {
+        "name": "Thesis Group 2: EMA smoothing factor",
+        "description": "Three execution-time deviation limits. generate_drift.py builds the gradual drift scenario from jitter20."
+    },
+    "seed": 1912,
+    "defaults": {
+        "task_count_min": 4,
+        "task_count_max": 12,
+        "period_mode": "random",
+        "period_min": 80,
+        "period_max": 240,
+        "period_step": 20,
+        "utilization_tolerance_percent": 0.5,
+        "arrival_mode": "zero",
+        "min_burst": 5,
+        "cycle_count_min": 10,
+        "cycle_count_max": 50,
+        "repeats": 100,
+        "profile": "utilization",
+        "utilization_percent": 100
+    },
+    "scenarios": [
+        {
+            "id": "jitter10",
+            "jitter_percent": 10,
+            "workload_group": "variability"
+        },
+        {
+            "id": "jitter20",
+            "jitter_percent": 20,
+            "workload_group": "variability"
+        },
+        {
+            "id": "jitter30",
+            "jitter_percent": 30,
+            "workload_group": "variability"
+        }
+    ]
+}

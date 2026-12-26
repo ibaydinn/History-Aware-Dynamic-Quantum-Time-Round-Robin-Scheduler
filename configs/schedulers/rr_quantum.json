@@ -1,0 +1,18 @@
+{
+    "schedulers": [
+        {
+            "name": "RoundRobin_q20",
+            "type": "round_robin",
+            "parameters": {
+                "time_quantum": 20
+            }
+        },
+        {
+            "name": "RoundRobin_q50",
+            "type": "round_robin",
+            "parameters": {
+                "time_quantum": 50
+            }
+        }
+    ]
+}
