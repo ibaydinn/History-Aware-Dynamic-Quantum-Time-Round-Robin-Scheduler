@@ -44,8 +44,8 @@ Use a separate output folder for each group, since some scenario names repeat.
 
 | Group | Scenario file | Scheduler file |
 | --- | --- | --- |
-| 1 | `group1_aging.json` | `group1_aging.json` |
-| 2 | `group2_alpha.json` | `group2_alpha.json` |
+| 1 | `group1_alpha.json` | `group1_alpha.json` |
+| 2 | `group2_aging.json` | `group2_aging.json` |
 | 3 | `group3_load.json` | `all.json` |
 | 4 | `group4_variability.json` | `all.json` |
 | 5 | `group5_transient_overload.json` | `all.json` |
@@ -57,14 +57,14 @@ python3 generate_cases.py --config configs/scenarios/group3_load.json --output-d
 python3 test_runner.py --input test_cases/group3 --schedulers configs/schedulers/all.json --output output/group3 --multiple
 ```
 
-The gradual drift scenario of Group 2 needs one more command after the Group 2 files
+The gradual drift scenario of Group 1 needs one more command after the Group 1 files
 are generated:
 
 ```bash
-python3 generate_drift.py --input test_cases/group2/jitter20.json --output test_cases/group2/slow_drift.json
+python3 generate_drift.py --input test_cases/group1/jitter20.json --output test_cases/group1/slow_drift.json
 ```
 
-In `group2_alpha.json`, the thesis uses alpha = 0.05 only for the drift scenario.
+In `group1_alpha.json`, the thesis uses alpha = 0.05 only for the drift scenario.
 `rr_quantum.json` has Round Robin with quanta 20 and 50.
 
 Python usage: `test_runner(input_file, output_folder, schedulers_file, switch_cost=0)`.

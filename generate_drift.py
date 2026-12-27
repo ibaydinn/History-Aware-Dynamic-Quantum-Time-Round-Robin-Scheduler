@@ -41,7 +41,7 @@ def add_drift(tests: list[dict], seed: int = SEED) -> list[dict]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Build the gradual drift scenario from a generated scenario file.")
-    parser.add_argument("--input", type=Path, required=True, help="Scenario JSON written by generate_cases.py (jitter20 of Group 2).")
+    parser.add_argument("--input", type=Path, required=True, help="Scenario JSON written by generate_cases.py (jitter20 of Group 1).")
     parser.add_argument("--output", type=Path, required=True, help="Path of the drift scenario JSON to write.")
     parser.add_argument("--seed", type=int, default=SEED, help=f"Random seed (default: {SEED}).")
     args = parser.parse_args()

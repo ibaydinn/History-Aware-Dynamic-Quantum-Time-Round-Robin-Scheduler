@@ -1,6 +1,6 @@
 {
     "metadata": {
-        "name": "Thesis Group 2: EMA smoothing factor",
+        "name": "Thesis Group 1: EMA smoothing factor",
         "description": "Three execution-time deviation limits. generate_drift.py builds the gradual drift scenario from jitter20."
     },
     "seed": 1912,
