@@ -9,7 +9,8 @@ _TIME_METRICS = ("turnaround_time", "response_time", "waiting_time")
 OVERALL_METRICS = ("average_waiting_time", "average_response_time",
                    "average_turnaround_time",
                    "context_switches_per_cycle", "deadline_miss_rate",
-                   "average_deadline_miss_time", "mean_tardiness_all_cycles", "maximum_tardiness")
+                   "average_deadline_miss_time", "mean_tardiness_all_cycles",
+                   "mean_relative_tardiness", "maximum_tardiness")
 
 
 def _time(value, field):
@@ -68,7 +69,7 @@ def calculate_metrics(results: dict) -> dict:
         if burst <= 0:
             raise ValueError("burst_time must be positive.")
         deadlines[name] = period if period > 0 else burst
-    missed_count, miss_total = 0, 0
+    missed_count, miss_total, relative_total = 0, 0, 0
     timeline, identities, grouped = [], set(), {}
     totals = dict.fromkeys(_TIME_METRICS, 0)
     count = 0
@@ -121,6 +122,7 @@ def calculate_metrics(results: dict) -> dict:
         missed = end > deadline
         missed_count += int(missed)
         miss_total += miss_time
+        relative_total += miss_time / deadlines[name]
         per_cycle.append({"task_name": name, "cycle_number": number, **values,
                           "deadline": deadline, "deadline_missed": missed,
                           "deadline_miss_time": miss_time})
@@ -185,6 +187,7 @@ def calculate_metrics(results: dict) -> dict:
                     "average_deadline_miss_time": miss_total / missed_count if missed_count else 0,
                     "maximum_tardiness": max((c["deadline_miss_time"] for c in per_cycle), default=None),
                     "mean_tardiness_all_cycles": miss_total / count if count else None,
+                    "mean_relative_tardiness": relative_total / count if count else None,
                     "deadline_miss_rate": 100 * missed_count / count if count else 0,
                     "context_switches_per_cycle": switches / count if count else None,
                     **switch_metrics,

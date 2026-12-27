@@ -64,7 +64,7 @@ def aggregate_scene_metrics(reports):
     # Zero-cycle tests have undefined time averages and contribute no weight.
     nonempty = [n for n in counts if n]
     for key in ('average_waiting_time', 'average_response_time', 'average_turnaround_time',
-                'mean_tardiness_all_cycles', 'context_switches_per_cycle'):
+                'mean_tardiness_all_cycles', 'mean_relative_tardiness', 'context_switches_per_cycle'):
         total = sum(n * value for n, value in zip(nonempty, per_test[key], strict=True))
         weighted[key] = total / cycles if cycles else None
         if key == 'mean_tardiness_all_cycles':

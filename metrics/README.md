@@ -14,6 +14,7 @@ Waiting therefore includes delays caused by the preceding cycle.
 | deadline_miss_rate | 100 * late cycles / completed cycles (percentage). |
 | maximum_tardiness | Largest positive deadline delay, zero if all cycles finish on time, null for empty tests. Scene overall averages test maxima. Weighted view takes the largest delay across all tests. |
 | mean_tardiness_all_cycles | Sum of lateness divided by all completed cycles, including on-time zeros. Null for an empty test. |
+| mean_relative_tardiness | Mean of lateness / task period over all completed cycles, including on-time zeros: how many periods late a cycle is on average. Period zero uses requested burst_time, as for the deadline. Null for an empty test. |
 | average_deadline_miss_time | Sum of lateness / late cycle count; missed cycles only. Zero if no misses. |
 
 Deadline is expected arrival + period; period zero uses requested burst_time instead.
@@ -71,7 +72,7 @@ no-miss tests contribute zero average deadline miss time. Counts can be fraction
 `per_test_statistics` describes variation of these values between tests. This is
 not pooled cycle statistics. The scene input hash identifies the numbered input
 set independently of scheduler; reports require matching scheduler and metadata.
-Legacy extra metrics are ignored when aggregating; all eight selected fields and
+Legacy extra metrics are ignored when aggregating; all nine selected fields and
 cycle_count must be present.
 
 The viewer still discovers fields from loaded reports. Existing saved reports are
@@ -83,7 +84,7 @@ other tardiness variants and standalone deadline_miss_count are no longer emitte
 
 The same scene JSON includes both overall (equal weight per test, including zero
 miss time for no-miss tests) and weighted_overall. The latter uses total cycles
-for cycle_count, cycle-weighted time means, total switches / total cycles,
+for cycle_count, cycle-weighted time and tardiness means, total switches / total cycles,
 total misses / total cycles as a percentage and total lateness / total misses.
 An empty denominator yields null.
 The missed-cycle count comes from overall.statistics.deadline_miss_time.count.

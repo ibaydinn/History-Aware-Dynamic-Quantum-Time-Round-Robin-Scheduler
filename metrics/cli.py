@@ -31,6 +31,7 @@ def main(argv=None):
     print(f"Average deadline miss time (missed cycles): {_format(overall['average_deadline_miss_time'])}")
     print(f"Maximum tardiness: {_format(overall['maximum_tardiness'])}")
     print(f"Mean tardiness (all cycles): {_format(overall['mean_tardiness_all_cycles'])}")
+    print(f"Mean relative tardiness (periods): {_format(overall['mean_relative_tardiness'])}")
     print(f"Deadline miss rate: {_format(overall['deadline_miss_rate'])}%")
     print(f"Context switches per cycle: {_format(overall['context_switches_per_cycle'])}")
     if "context_switch_time_percent" in overall:
