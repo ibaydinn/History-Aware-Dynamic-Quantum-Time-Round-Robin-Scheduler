@@ -2,8 +2,10 @@ from scheduler_simulator.scheduler_base import SchedulerBase
 
 from .round_robin import RoundRobinScheduler, create_round_robin_from_config
 from .hadqrr import HADQRRScheduler, create_hadqrr_from_config
-from .enhanced_rr import EnhancedRR, create_err_scheduler_from_config
+from .archive.enhanced_rr import EnhancedRR, create_err_scheduler_from_config
 from .enhanced_hadqrr import EnhancedHADQRR, create_enhanced_hadqrr_from_config
+from .sarr import SARRScheduler, create_sarr_from_config
+from .dynamic_time_slice_rr import DynamicTimeSliceRR, create_dynamic_time_slice_rr_from_config
 
 
 def create_scheduler_from_config(config: dict) -> 'SchedulerBase':
@@ -20,6 +22,8 @@ def create_scheduler_from_config(config: dict) -> 'SchedulerBase':
         "hadqrr": (create_hadqrr_from_config, {"default_time_quantum", "history_length"}),
         "enhanced_rr": (create_err_scheduler_from_config, set()),
         "enhanced_hadqrr": (create_enhanced_hadqrr_from_config, {"default_time_quantum", "alpha", "use_mean", "aging_factor"}),
+        "sarr": (create_sarr_from_config, {"default_time_quantum", "min_time_quantum"}),
+        "dynamic_time_slice_rr": (create_dynamic_time_slice_rr_from_config, {"initial_time_quantum", "halve_quantum", "arrivals_join_round", "reset_when_empty"}),
 
     }
     scheduler_type = scheduler_type.lower()

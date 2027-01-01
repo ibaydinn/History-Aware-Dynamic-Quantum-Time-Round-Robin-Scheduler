@@ -4,13 +4,23 @@
             "name": "RoundRobin",
             "type": "round_robin",
             "parameters": {
-                "time_quantum": 10
+                "time_quantum": 25
             }
         },
         {
-            "name": "EnhancedRR",
-            "type": "enhanced_rr",
-            "parameters": {}
+            "name": "SARR",
+            "type": "sarr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "min_time_quantum": 25
+            }
+        },
+        {
+            "name": "DTSRR",
+            "type": "dynamic_time_slice_rr",
+            "parameters": {
+                "initial_time_quantum": 10
+            }
         },
         {
             "name": "HADQRR",
