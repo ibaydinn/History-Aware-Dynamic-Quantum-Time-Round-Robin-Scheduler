@@ -1,6 +1,6 @@
 # Thesis experiments
 
-This folder has the files needed to repeat the experiments in Section 6 of the thesis.
+This folder has the files needed to repeat the experiments in Section 5 of the thesis.
 The random seeds are in the scenario files, so the generated task sets are always the
 same as the ones used in the thesis. Each scenario has 100 task sets.
 
@@ -13,13 +13,13 @@ folder of the repository.
 
 | Group | Thesis section | Scenarios | Schedulers |
 | --- | --- | --- | --- |
-| 1. EMA smoothing factor | 6.1 | `group1_ema_smoothing_factor/scenarios.json` and gradual drift | `group1_ema_smoothing_factor/schedulers.json` |
-| 2. Aging factor | 6.2 | Same as Group 1 | `group2_aging_factor/schedulers.json` |
-| 3. Processor load | 6.3 | `group3_processor_load/scenarios.json` | `group3_processor_load/schedulers.json` |
-| 4. Execution time variability | 6.4 | `group4_execution_time_variability/scenarios.json` | `group4_execution_time_variability/schedulers.json` |
-| 5. Transient overload | 6.5 | `group5_transient_overload/scenarios.json` | `group5_transient_overload/schedulers.json` |
-| 6. Release times and task lengths | 6.6 | `group6_release_times_and_task_lengths/scenarios.json` | `group6_release_times_and_task_lengths/schedulers.json` |
-| 7. Context-switch cost | 6.7 | Same as Group 3 | `group7_context_switch_cost/schedulers.json` |
+| 1. EMA smoothing factor | 5.2.1 | `group1_ema_smoothing_factor/scenarios.json` and gradual drift | `group1_ema_smoothing_factor/schedulers.json` |
+| 2. Aging factor | 5.2.2 | Same as Group 1 | `group2_aging_factor/schedulers.json` |
+| 3. Processor load | 5.2.3 | `group3_processor_load/scenarios.json` | `group3_processor_load/schedulers.json` |
+| 4. Execution time variability | 5.2.4 | `group4_execution_time_variability/scenarios.json` | `group4_execution_time_variability/schedulers.json` |
+| 5. Transient overload | 5.2.5 | `group5_transient_overload/scenarios.json` | `group5_transient_overload/schedulers.json` |
+| 6. Release patterns and task lengths | 5.2.6 | `group6_release_times_and_task_lengths/scenarios.json` | `group6_release_times_and_task_lengths/schedulers.json` |
+| 7. Context-switch cost | 5.2.7 | Same as Group 3 | `group7_context_switch_cost/schedulers.json` |
 
 Each group folder has the `schedulers.json` file with the algorithms and settings of that
 group:
