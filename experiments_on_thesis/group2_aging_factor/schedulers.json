@@ -1,7 +1,7 @@
 {
     "schedulers": [
         {
-            "name": "EHADQRR_aging_factor_0",
+            "name": "EnhancedHADQRR_aging_0",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
@@ -11,7 +11,7 @@
             }
         },
         {
-            "name": "EHADQRR_aging_factor_0p001",
+            "name": "EnhancedHADQRR_aging_0.001",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
@@ -21,7 +21,7 @@
             }
         },
         {
-            "name": "EHADQRR_aging_factor_0p005",
+            "name": "EnhancedHADQRR_aging_0.005",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
@@ -31,7 +31,7 @@
             }
         },
         {
-            "name": "EHADQRR_aging_factor_0p01",
+            "name": "EnhancedHADQRR_aging_0.01",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
@@ -41,7 +41,7 @@
             }
         },
         {
-            "name": "EHADQRR_aging_factor_0p025",
+            "name": "EnhancedHADQRR_aging_0.025",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
@@ -51,7 +51,7 @@
             }
         },
         {
-            "name": "EHADQRR_aging_factor_0p05",
+            "name": "EnhancedHADQRR_aging_0.05",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
@@ -61,7 +61,7 @@
             }
         },
         {
-            "name": "EHADQRR_aging_factor_0p1",
+            "name": "EnhancedHADQRR_aging_0.1",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,

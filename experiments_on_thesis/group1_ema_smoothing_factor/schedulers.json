@@ -1,73 +1,81 @@
 {
     "schedulers": [
         {
-            "name": "EHADQRR_alpha_0p05",
+            "name": "HADQRR",
+            "type": "hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "history_length": 10
+            }
+        },
+        {
+            "name": "EnhancedHADQRR_alpha_0.05",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
                 "alpha": 0.05,
                 "use_mean": true,
-                "aging_factor": 0.01
+                "aging_factor": 0
             }
         },
         {
-            "name": "EHADQRR_alpha_0p1",
+            "name": "EnhancedHADQRR_alpha_0.1",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
                 "alpha": 0.1,
                 "use_mean": true,
-                "aging_factor": 0.01
+                "aging_factor": 0
             }
         },
         {
-            "name": "EHADQRR_alpha_0p3",
+            "name": "EnhancedHADQRR_alpha_0.3",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
                 "alpha": 0.3,
                 "use_mean": true,
-                "aging_factor": 0.01
+                "aging_factor": 0
             }
         },
         {
-            "name": "EHADQRR_alpha_0p5",
+            "name": "EnhancedHADQRR_alpha_0.5",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
                 "alpha": 0.5,
                 "use_mean": true,
-                "aging_factor": 0.01
+                "aging_factor": 0
             }
         },
         {
-            "name": "EHADQRR_alpha_0p7",
+            "name": "EnhancedHADQRR_alpha_0.7",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
                 "alpha": 0.7,
                 "use_mean": true,
-                "aging_factor": 0.01
+                "aging_factor": 0
             }
         },
         {
-            "name": "EHADQRR_alpha_0p9",
+            "name": "EnhancedHADQRR_alpha_0.9",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
                 "alpha": 0.9,
                 "use_mean": true,
-                "aging_factor": 0.01
+                "aging_factor": 0
             }
         },
         {
-            "name": "EHADQRR_alpha_1p0",
+            "name": "EnhancedHADQRR_alpha_1",
             "type": "enhanced_hadqrr",
             "parameters": {
                 "default_time_quantum": 10,
-                "alpha": 1.0,
+                "alpha": 1,
                 "use_mean": true,
-                "aging_factor": 0.01
+                "aging_factor": 0
             }
         }
     ]

@@ -1,9 +1,9 @@
 {
     "metadata": {
-        "name": "Thesis Group 2: aging factor",
-        "description": "Three nominal loads for the aging factor sweep."
+        "name": "Thesis Groups 1 and 2: EMA smoothing factor and aging",
+        "description": "Three execution-time deviation limits. generate_drift.py builds the gradual drift scenario from jitter20."
     },
-    "seed": 1911,
+    "seed": 1912,
     "defaults": {
         "task_count_min": 4,
         "task_count_max": 12,
@@ -22,19 +22,19 @@
     },
     "scenarios": [
         {
-            "id": "util75_fixed",
-            "utilization_percent": 75,
-            "workload_group": "load"
+            "id": "jitter10",
+            "jitter_percent": 10,
+            "workload_group": "variability"
         },
         {
-            "id": "util100_fixed",
-            "utilization_percent": 100,
-            "workload_group": "load"
+            "id": "jitter20",
+            "jitter_percent": 20,
+            "workload_group": "variability"
         },
         {
-            "id": "util125_fixed",
-            "utilization_percent": 125,
-            "workload_group": "load"
+            "id": "jitter30",
+            "jitter_percent": 30,
+            "workload_group": "variability"
         }
     ]
 }

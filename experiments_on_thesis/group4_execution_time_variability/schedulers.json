@@ -1,0 +1,44 @@
+{
+    "schedulers": [
+        {
+            "name": "RoundRobin",
+            "type": "round_robin",
+            "parameters": {
+                "time_quantum": 25
+            }
+        },
+        {
+            "name": "SARR",
+            "type": "sarr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "min_time_quantum": 25
+            }
+        },
+        {
+            "name": "DTSRR",
+            "type": "dynamic_time_slice_rr",
+            "parameters": {
+                "initial_time_quantum": 10
+            }
+        },
+        {
+            "name": "HADQRR",
+            "type": "hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "history_length": 10
+            }
+        },
+        {
+            "name": "EnhancedHADQRR",
+            "type": "enhanced_hadqrr",
+            "parameters": {
+                "default_time_quantum": 10,
+                "alpha": 0.3,
+                "use_mean": true,
+                "aging_factor": 0.01
+            }
+        }
+    ]
+}
