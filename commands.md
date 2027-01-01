@@ -2,8 +2,11 @@
 ## Generate Test Cases
 
 ```bash
-python3 generate_cases.py --config configs/scenarios/base_all.json --output-dir test_cases --repeats 100
+python3 generate_cases.py --config configs/scenarios/example.json --output-dir test_cases
 ```
+
+`configs/scenarios/example.json` has one example scenario. The scenarios of the thesis are in
+[`experiments_on_thesis`](experiments_on_thesis/README.md).
 
 ## Run All Scenarios
 
@@ -34,40 +37,16 @@ scheduler file is used for every scenario in a batch. Existing scenario files
 with embedded scheduler settings still load, but those embedded settings are
 ignored; `--schedulers` is the source used by the runner.
 
-`all.json` holds the scheduler settings used in the thesis comparisons.
+`all.json` holds the five algorithms of the thesis and the settings used in Groups 3-7:
+Round Robin (quantum 25), SARR, DTSRR, HADQRR, and Enhanced HADQRR (alpha 0.3, aging factor 0.01).
 
-## Thesis Scenarios
+## Thesis Experiments
 
-Each file `configs/scenarios/group*.json` generates the task sets of one experimental
-group in the thesis. The seeds are in the files, so the task sets are always the same.
-Use a separate output folder for each group, since some scenario names repeat.
-
-| Group | Scenario file | Scheduler file |
-| --- | --- | --- |
-| 1 | `group1_alpha.json` | `group1_alpha.json` |
-| 2 | `group2_aging.json` | `group2_aging.json` |
-| 3 | `group3_load.json` | `all.json` |
-| 4 | `group4_variability.json` | `all.json` |
-| 5 | `group5_transient_overload.json` | `all.json` |
-| 6 | `group6_release_and_mix.json` | `all.json` |
-| 7 | `group3_load.json`, run with `--switch-cost 1` | `all.json` |
-
-```bash
-python3 generate_cases.py --config configs/scenarios/group3_load.json --output-dir test_cases/group3
-python3 test_runner.py --input test_cases/group3 --schedulers configs/schedulers/all.json --output output/group3 --multiple
-```
-
-The gradual drift scenario of Group 1 needs one more command after the Group 1 files
-are generated:
-
-```bash
-python3 generate_drift.py --input test_cases/group1/jitter20.json --output test_cases/group1/slow_drift.json
-```
-
-In `group1_alpha.json`, the thesis uses alpha = 0.05 only for the drift scenario.
-`rr_quantum.json` has Round Robin with quanta 20 and 50.
+The scenario files of the thesis and the steps to repeat the experiments are in
+[`experiments_on_thesis`](experiments_on_thesis/README.md).
 
 Python usage: `test_runner(input_file, output_folder, schedulers_file, switch_cost=0)`.
+
 ## Random cycle counts per task
 
 Generator settings accept an inclusive integer range:
@@ -85,7 +64,5 @@ cycle_count retains its fixed-count behavior. A scenario's explicit cycle_count
 set, still takes precedence and derives counts from the release cutoff.
 Variable counts cannot use a shared cycle_multipliers list; use load_phases instead.
 
-The base configuration now uses 20–40 cycles per task, and load_transition uses
-30–50. Regenerate test cases to apply these settings; existing JSONs are unchanged.
 With different task lifetimes, nominal utilization describes their combined demand
 while active, not a constant utilization throughout the whole simulation.

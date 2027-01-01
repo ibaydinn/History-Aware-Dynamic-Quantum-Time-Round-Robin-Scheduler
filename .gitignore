@@ -1,14 +1,18 @@
+# macOS and Python
+.DS_Store
+__pycache__/
 *.pyc
-outputs
-tests
-*.png
-*.svg
+
+# Generated task sets and results
+test_cases*
+output*
 *metrics.json
 *results.json
+*.png
+*.svg
 
+# Local files
+tests
 unit_tests
-
-output*
-test_cases*
 thesis_experiments
 paper_experiments

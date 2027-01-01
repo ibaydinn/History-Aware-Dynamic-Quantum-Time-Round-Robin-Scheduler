@@ -1,0 +1,29 @@
+{
+    "metadata": {
+        "name": "Example scenario",
+        "description": "Ten random task sets at 100% load. Execution times vary by up to 20%."
+    },
+    "seed": 1910,
+    "defaults": {
+        "task_count_min": 4,
+        "task_count_max": 12,
+        "period_mode": "random",
+        "period_min": 80,
+        "period_max": 240,
+        "period_step": 20,
+        "utilization_tolerance_percent": 0.5,
+        "arrival_mode": "zero",
+        "min_burst": 5,
+        "cycle_count_min": 10,
+        "cycle_count_max": 50
+    },
+    "scenarios": [
+        {
+            "id": "example",
+            "profile": "utilization",
+            "utilization_percent": 100,
+            "jitter_percent": 20,
+            "repeats": 10
+        }
+    ]
+}
