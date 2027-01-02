@@ -23,7 +23,7 @@ need to know the execution time of a task in advance.
 
 ## Requirements
 
-Python 3.10 or later. No other package is needed.
+Python 3.10 or later. No other package is needed, except Matplotlib to draw the thesis figures.
 
 ## Quick start
 

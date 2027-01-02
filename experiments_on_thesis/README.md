@@ -6,7 +6,7 @@ same as the ones used in the thesis. Each scenario has 100 task sets.
 
 ## Requirements
 
-Python 3.10 or later. No other package is needed. Run all commands from the main
+Python 3.10 or later. Only Step 5 needs another package (Matplotlib). Run all commands from the main
 folder of the repository.
 
 ## Groups
@@ -112,3 +112,8 @@ second command gives the values in the figure, for time intervals of 350 units:
 python3 experiments_on_thesis/group5_transient_overload/phase_results.py --input output/group5/load_transition
 python3 experiments_on_thesis/group5_transient_overload/phase_results.py --input output/group5/load_transition --interval 350
 ```
+
+## Step 5: Draw the figures
+
+[`plot/`](plot/README.md) has the scripts and the data of the result figures in the thesis.
+This step needs Matplotlib.
