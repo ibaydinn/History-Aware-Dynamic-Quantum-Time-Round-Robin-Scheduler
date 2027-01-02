@@ -47,6 +47,7 @@ To compare them, open `tools/metric_viewer.html` in a browser and load these fil
 | `configs/` | One example scenario and the settings of the five algorithms |
 | `experiments_on_thesis/` | Scenarios and algorithm settings of the thesis, and the steps to repeat the experiments |
 | `tools/` | Timeline and metric viewers that run in the browser |
+| `unit_tests/` | Tests of the simulator, the metrics, and the algorithms |
 | `generate_cases.py` | Generates task sets from a scenario file |
 | `generate_drift.py` | Generates the gradual drift scenario |
 | `test_runner.py` | Runs the algorithms on the task sets and saves the results |
@@ -56,6 +57,12 @@ To compare them, open `tools/metric_viewer.html` in a browser and load these fil
 
 The steps are in [`experiments_on_thesis/README.md`](experiments_on_thesis/README.md). The
 random seeds are fixed, so the same task sets and results are produced every time.
+
+## Running the tests
+
+```bash
+python3 -m unittest discover -s unit_tests
+```
 
 ## Publication
 
